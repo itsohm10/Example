@@ -133,9 +133,9 @@
 @layer components {
   /* Engineering Button Variants */
   .btn-primary {
-    @apply bg-gradient-to-r from-primary to-primary-hover text-primary-foreground 
-           px-6 py-3 rounded-lg font-medium shadow-[--shadow-button]
-           transition-all duration-300 hover:scale-105 hover:shadow-[--shadow-card-hover]
+    @apply bg-gradient-primary text-primary-foreground 
+           px-6 py-3 rounded-lg font-medium shadow-button
+           transition-all duration-300 hover:scale-105 hover:shadow-card-hover
            active:scale-95;
   }
   
@@ -147,29 +147,33 @@
   }
   
   .btn-accent {
-    @apply bg-gradient-to-r from-accent to-accent-hover text-accent-foreground
-           px-6 py-3 rounded-lg font-medium shadow-[--shadow-button]
-           transition-all duration-300 hover:scale-105 hover:shadow-[--shadow-card-hover]
+    @apply bg-gradient-accent text-accent-foreground
+           px-6 py-3 rounded-lg font-medium shadow-button
+           transition-all duration-300 hover:scale-105 hover:shadow-card-hover
            active:scale-95;
   }
 
   /* Engineering Cards */
   .engineering-card {
-    @apply bg-card rounded-xl shadow-[--shadow-card] p-6 border border-border
-           transition-all duration-300 hover:shadow-[--shadow-card-hover] hover:-translate-y-2;
+    @apply bg-card rounded-xl shadow-card p-6 border border-border
+           transition-all duration-300 hover:shadow-card-hover hover:-translate-y-2;
   }
   
   .product-card {
-    @apply engineering-card overflow-hidden group cursor-pointer;
+    @apply engineering-card overflow-hidden cursor-pointer;
   }
   
   .product-card img {
-    @apply transition-transform duration-300 group-hover:scale-110;
+    @apply transition-transform duration-300;
+  }
+  
+  .product-card:hover img {
+    transform: scale(1.10);
   }
 
   /* Hero Sections */
   .hero-section {
-    @apply relative bg-gradient-to-br from-primary via-primary-hover to-industrial-blue
+    @apply relative bg-gradient-hero
            text-primary-foreground py-20 overflow-hidden;
   }
   
@@ -188,13 +192,19 @@
   }
   
   .nav-link::after {
-    @apply content-[''] absolute bottom-0 left-0 w-0 h-0.5 bg-primary
-           transition-all duration-300;
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px; /* Adjust underline thickness */
+    background-color: hsl(var(--primary));
+    transition: width 0.3s ease;
   }
   
   .nav-link:hover::after,
   .nav-link.active::after {
-    @apply w-full;
+    width: 100%;
   }
 
   /* Animations */
@@ -226,12 +236,12 @@
   .icon-feature {
     @apply w-16 h-16 bg-gradient-to-br from-primary to-primary-hover
            rounded-xl flex items-center justify-center text-primary-foreground
-           shadow-[--shadow-card] mb-4;
+           shadow-card mb-4;
   }
   
   .icon-safety {
     @apply w-16 h-16 bg-gradient-to-br from-safety-orange to-accent-hover
-           rounded-xl flex items-center justify-center text-white
-           shadow-[--shadow-card] mb-4;
+           rounded-xl flex items-center justify-center text-primary-foreground
+           shadow-card mb-4;
   }
 }
