@@ -133,10 +133,13 @@
 @layer components {
   /* Engineering Button Variants */
   .btn-primary {
-    @apply bg-gradient-primary text-primary-foreground 
-           px-6 py-3 rounded-lg font-medium shadow-button
-           transition-all duration-300 hover:scale-105 hover:shadow-card-hover
-           active:scale-95;
+    @apply text-primary-foreground px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105 active:scale-95;
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-button);
+  }
+  
+  .btn-primary:hover {
+    box-shadow: var(--shadow-card-hover);
   }
   
   .btn-secondary {
@@ -147,20 +150,32 @@
   }
   
   .btn-accent {
-    @apply bg-gradient-accent text-accent-foreground
-           px-6 py-3 rounded-lg font-medium shadow-button
-           transition-all duration-300 hover:scale-105 hover:shadow-card-hover
-           active:scale-95;
+    @apply text-accent-foreground px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105 active:scale-95;
+    background: var(--gradient-accent);
+    box-shadow: var(--shadow-button);
+  }
+  
+  .btn-accent:hover {
+    box-shadow: var(--shadow-card-hover);
   }
 
   /* Engineering Cards */
   .engineering-card {
-    @apply bg-card rounded-xl shadow-card p-6 border border-border
-           transition-all duration-300 hover:shadow-card-hover hover:-translate-y-2;
+    @apply bg-card rounded-xl p-6 border border-border transition-all duration-300 hover:-translate-y-2;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .engineering-card:hover {
+    box-shadow: var(--shadow-card-hover);
   }
   
   .product-card {
-    @apply engineering-card overflow-hidden cursor-pointer;
+    @apply overflow-hidden cursor-pointer bg-card rounded-xl p-6 border border-border transition-all duration-300 hover:-translate-y-2;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .product-card:hover {
+    box-shadow: var(--shadow-card-hover);
   }
   
   .product-card img {
@@ -173,8 +188,8 @@
 
   /* Hero Sections */
   .hero-section {
-    @apply relative bg-gradient-hero
-           text-primary-foreground py-20 overflow-hidden;
+    @apply relative text-primary-foreground py-20 overflow-hidden;
+    background: var(--gradient-hero);
   }
   
   .hero-content {
@@ -234,14 +249,14 @@
 
   /* Engineering Icons */
   .icon-feature {
-    @apply w-16 h-16 bg-gradient-to-br from-primary to-primary-hover
-           rounded-xl flex items-center justify-center text-primary-foreground
-           shadow-card mb-4;
+    @apply w-16 h-16 rounded-xl flex items-center justify-center text-primary-foreground mb-4;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-hover)));
+    box-shadow: var(--shadow-card);
   }
   
   .icon-safety {
-    @apply w-16 h-16 bg-gradient-to-br from-safety-orange to-accent-hover
-           rounded-xl flex items-center justify-center text-primary-foreground
-           shadow-card mb-4;
+    @apply w-16 h-16 rounded-xl flex items-center justify-center text-primary-foreground mb-4;
+    background: linear-gradient(135deg, hsl(var(--safety-orange)), hsl(var(--accent-hover)));
+    box-shadow: var(--shadow-card);
   }
 }

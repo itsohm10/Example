@@ -11,7 +11,11 @@ import {
   Building,
   Wrench
 } from 'lucide-react';
+import HeroSlider from '@/components/HeroSlider';
 import heroImage from '@/assets/hero-home.jpg';
+import slide1 from '@/assets/slide1.jpg';
+import slide2 from '@/assets/slide2.jpg';
+import slide3 from '@/assets/slide3.jpg';
 import productHFrame from '@/assets/product-hframe.jpg';
 import productToeguard from '@/assets/product-toeguard.jpg';
 import productCuplock from '@/assets/product-cuplock.jpg';
@@ -37,6 +41,12 @@ const Home = () => {
 
     return () => observer.disconnect();
   }, []);
+
+  const sliderImages = [
+    { src: slide1, alt: 'Professional scaffolding construction site' },
+    { src: slide2, alt: 'Modern H-frame scaffolding systems' },
+    { src: slide3, alt: 'Safety equipment and scaffolding components' },
+  ];
 
   const products = [
     {
@@ -87,18 +97,12 @@ const Home = () => {
   return (
     <div className="overflow-hidden">
       {/* Hero Section */}
-      <section 
-        className="hero-section min-h-screen flex items-center relative"
-        style={{
-          backgroundImage: `linear-gradient(rgba(81, 97, 206, 0.8), rgba(61, 77, 184, 0.8)), url(${heroImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
-        }}
-      >
+      <section className="hero-section min-h-screen flex items-center relative">
         <div className="hero-content">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left: Headlines, Subhead, Buttons */}
             <div className="space-y-8 fade-in-up visible">
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+              <h1 className="text-5xl lg:text-6xl font-bold leading-tight text-white">
                 Building Excellence
                 <span className="block text-brand-accent">with Precision</span>
               </h1>
@@ -115,33 +119,14 @@ const Home = () => {
                 </Link>
               </div>
             </div>
+            
+            {/* Right: Autoplay Slider */}
             <div className="fade-in-up visible">
-              <div className="grid grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <div className="engineering-card text-center p-6">
-                    <Building className="w-8 h-8 text-primary mx-auto mb-3" />
-                    <h3 className="font-semibold text-lg">15+ Years</h3>
-                    <p className="text-muted-foreground">Experience</p>
-                  </div>
-                  <div className="engineering-card text-center p-6">
-                    <Users className="w-8 h-8 text-primary mx-auto mb-3" />
-                    <h3 className="font-semibold text-lg">500+</h3>
-                    <p className="text-muted-foreground">Projects</p>
-                  </div>
-                </div>
-                <div className="space-y-4 mt-8">
-                  <div className="engineering-card text-center p-6">
-                    <Shield className="w-8 h-8 text-primary mx-auto mb-3" />
-                    <h3 className="font-semibold text-lg">100%</h3>
-                    <p className="text-muted-foreground">Safety Record</p>
-                  </div>
-                  <div className="engineering-card text-center p-6">
-                    <Award className="w-8 h-8 text-primary mx-auto mb-3" />
-                    <h3 className="font-semibold text-lg">ISO</h3>
-                    <p className="text-muted-foreground">Certified</p>
-                  </div>
-                </div>
-              </div>
+              <HeroSlider 
+                images={sliderImages}
+                autoplayInterval={4000}
+                className="shadow-card-hover"
+              />
             </div>
           </div>
         </div>
@@ -263,6 +248,39 @@ const Home = () => {
                 </div>
                 <h3 className="text-xl font-semibold">{feature.title}</h3>
                 <p className="text-muted-foreground">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Teaser */}
+      <section className="py-20 bg-muted" id="clients" data-section>
+        <div className="container mx-auto px-4">
+          <div className={`text-center mb-16 fade-in-up ${
+            visibleSections.includes('clients') ? 'visible' : ''
+          }`}>
+            <h2 className="text-4xl font-bold text-foreground mb-6">Trusted by Industry Leaders</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Proud to partner with leading construction companies across Gujarat and beyond
+            </p>
+          </div>
+
+          <div className={`grid grid-cols-2 md:grid-cols-4 gap-8 items-center fade-in-up ${
+            visibleSections.includes('clients') ? 'visible' : ''
+          }`}>
+            {[1, 2, 3, 4].map((client, index) => (
+              <div 
+                key={client}
+                className="engineering-card p-6 flex items-center justify-center h-24 opacity-70 hover:opacity-100 transition-opacity duration-300"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <div className="text-center">
+                  <div className="w-16 h-8 bg-muted-foreground/20 rounded flex items-center justify-center mb-2">
+                    <span className="text-xs font-medium text-muted-foreground">LOGO {client}</span>
+                  </div>
+                  <span className="text-sm text-muted-foreground">Client {client}</span>
+                </div>
               </div>
             ))}
           </div>
