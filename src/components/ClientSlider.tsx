@@ -39,8 +39,8 @@ const ClientSlider = () => {
   };
 
   return (
-    <div className="relative overflow-hidden py-8">
-      <div className="flex justify-center items-center space-x-8">
+    <div className="relative overflow-hidden py-12">
+      <div className="flex justify-center items-center space-x-12">
         {getVisibleClients().map(({ client, position }) => (
           <div
             key={`${client.id}-${position}`}
@@ -50,12 +50,12 @@ const ClientSlider = () => {
                 : 'opacity-30 scale-75'
             }`}
           >
-            <div className="engineering-card p-8 flex items-center justify-center h-32 w-48 bg-white border border-border">
+            <div className="engineering-card p-12 flex items-center justify-center h-48 w-72 bg-white border border-border">
               <div className="text-center">
-                <div className="w-24 h-12 bg-gradient-to-r from-primary/20 to-accent/20 rounded flex items-center justify-center mb-3">
-                  <span className="text-lg font-bold text-foreground">{client.logo}</span>
+                <div className="w-36 h-18 bg-gradient-to-r from-primary/20 to-accent/20 rounded flex items-center justify-center mb-4">
+                  <span className="text-2xl font-bold text-foreground">{client.logo}</span>
                 </div>
-                <span className="text-sm text-muted-foreground font-medium">{client.name}</span>
+                <span className="text-base text-muted-foreground font-medium">{client.name}</span>
               </div>
             </div>
           </div>
