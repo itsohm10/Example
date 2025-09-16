@@ -247,6 +247,15 @@
     @apply opacity-100 translate-x-0;
   }
 
+  /* Page Transitions */
+  .page-transition {
+    @apply opacity-0 translate-y-2 transition-all duration-300 ease-out;
+  }
+  
+  .page-transition.page-enter {
+    @apply opacity-100 translate-y-0;
+  }
+
   /* Engineering Icons */
   .icon-feature {
     @apply w-16 h-16 rounded-xl flex items-center justify-center text-primary-foreground mb-4;
