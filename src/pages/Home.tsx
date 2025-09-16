@@ -12,6 +12,7 @@ import {
   Wrench
 } from 'lucide-react';
 import HeroSlider from '@/components/HeroSlider';
+import ClientSlider from '@/components/ClientSlider';
 import heroImage from '@/assets/hero-home.jpg';
 import slide1 from '@/assets/slide1.jpg';
 import slide2 from '@/assets/slide2.jpg';
@@ -132,47 +133,54 @@ const Home = () => {
         </div>
       </section>
 
-      {/* About Snapshot */}
-      <section className="py-20 bg-background" id="about-snapshot" data-section>
+      {/* Company Overview */}
+      <section className="py-20 bg-background" id="company-overview" data-section>
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className={`text-4xl font-bold text-foreground mb-6 fade-in-up ${
-              visibleSections.includes('about-snapshot') ? 'visible' : ''
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            {/* Left: Company Story */}
+            <div className={`space-y-8 fade-in-up ${
+              visibleSections.includes('company-overview') ? 'visible' : ''
             }`}>
-              Why Choose Shree Ganesh Engineering
-            </h2>
-            <p className={`text-xl text-muted-foreground max-w-3xl mx-auto fade-in-up ${
-              visibleSections.includes('about-snapshot') ? 'visible' : ''
-            }`}>
-              With over 15 years of experience in the engineering industry, we deliver 
-              high-quality scaffolding solutions that prioritize safety, durability, and timely delivery.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            {[
-              { icon: Shield, title: 'Safety', color: 'safety-orange' },
-              { icon: Award, title: 'Durability', color: 'primary' },
-              { icon: Clock, title: 'On-time Delivery', color: 'success-green' },
-            ].map((item, index) => (
-              <div 
-                key={item.title}
-                className={`text-center space-y-4 fade-in-up ${
-                  visibleSections.includes('about-snapshot') ? 'visible' : ''
-                }`}
-                style={{ animationDelay: `${index * 200}ms` }}
-              >
-                <div className={`icon-${item.color === 'safety-orange' ? 'safety' : 'feature'} mx-auto`}>
-                  <item.icon size={32} />
-                </div>
-                <h3 className="text-xl font-semibold">{item.title}</h3>
-                <p className="text-muted-foreground">
-                  {item.title === 'Safety' && 'Uncompromising commitment to workplace safety'}
-                  {item.title === 'Durability' && 'Built to withstand the toughest conditions'}
-                  {item.title === 'On-time Delivery' && 'Reliable delivery to meet your deadlines'}
+              <div>
+                <h2 className="text-4xl font-bold text-foreground mb-6">
+                  15+ Years of Engineering Excellence
+                </h2>
+                <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                  Since our establishment, Shree Ganesh Engineering has been at the forefront of 
+                  providing innovative scaffolding solutions across Gujarat. Our commitment to quality 
+                  and safety has made us the trusted partner for major construction projects.
+                </p>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  From residential buildings to industrial complexes, we've supported projects of 
+                  every scale with our comprehensive range of engineering solutions.
                 </p>
               </div>
-            ))}
+              <Link to="/about" className="btn-accent inline-flex">
+                Learn Our Story <ArrowRight className="ml-2" size={20} />
+              </Link>
+            </div>
+
+            {/* Right: Achievement Stats */}
+            <div className={`grid grid-cols-2 gap-8 fade-in-up ${
+              visibleSections.includes('company-overview') ? 'visible' : ''
+            }`} style={{ animationDelay: '200ms' }}>
+              <div className="text-center space-y-3">
+                <div className="text-4xl font-bold text-primary">500+</div>
+                <div className="text-sm text-muted-foreground uppercase tracking-wider">Projects Completed</div>
+              </div>
+              <div className="text-center space-y-3">
+                <div className="text-4xl font-bold text-accent">15+</div>
+                <div className="text-sm text-muted-foreground uppercase tracking-wider">Years Experience</div>
+              </div>
+              <div className="text-center space-y-3">
+                <div className="text-4xl font-bold text-primary">50+</div>
+                <div className="text-sm text-muted-foreground uppercase tracking-wider">Happy Clients</div>
+              </div>
+              <div className="text-center space-y-3">
+                <div className="text-4xl font-bold text-accent">100%</div>
+                <div className="text-sm text-muted-foreground uppercase tracking-wider">Safety Record</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -254,7 +262,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Contact Teaser */}
+      {/* Trusted Clients */}
       <section className="py-20 bg-muted" id="clients" data-section>
         <div className="container mx-auto px-4">
           <div className={`text-center mb-16 fade-in-up ${
@@ -266,23 +274,10 @@ const Home = () => {
             </p>
           </div>
 
-          <div className={`grid grid-cols-2 md:grid-cols-4 gap-8 items-center fade-in-up ${
+          <div className={`fade-in-up ${
             visibleSections.includes('clients') ? 'visible' : ''
           }`}>
-            {[1, 2, 3, 4].map((client, index) => (
-              <div 
-                key={client}
-                className="engineering-card p-6 flex items-center justify-center h-24 opacity-70 hover:opacity-100 transition-opacity duration-300"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="text-center">
-                  <div className="w-16 h-8 bg-muted-foreground/20 rounded flex items-center justify-center mb-2">
-                    <span className="text-xs font-medium text-muted-foreground">LOGO {client}</span>
-                  </div>
-                  <span className="text-sm text-muted-foreground">Client {client}</span>
-                </div>
-              </div>
-            ))}
+            <ClientSlider />
           </div>
         </div>
       </section>
