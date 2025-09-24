@@ -140,70 +140,80 @@ const Products = () => {
             </p>
           </div>
 
-          <div className="space-y-20">
+          <div className="space-y-16">
             {products.map((product, index) => (
               <div 
                 key={product.name}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
-                  index % 2 === 1 ? 'lg:grid-cols-2' : ''
+                className={`engineering-card p-8 hover:shadow-xl transition-all duration-500 fade-in-up ${
+                  visibleSections.includes('products-grid') ? 'visible' : ''
                 }`}
+                style={{ animationDelay: `${index * 200}ms` }}
               >
-                <div className={`${index % 2 === 1 ? 'lg:order-2' : ''} fade-in-up ${
-                  visibleSections.includes('products-grid') ? 'visible' : ''
+                <div className={`grid grid-cols-1 lg:grid-cols-2 gap-8 items-center ${
+                  index % 2 === 1 ? 'lg:grid-cols-2' : ''
                 }`}>
-                  <div className="engineering-card overflow-hidden">
-                    <img 
-                      src={product.image} 
-                      alt={product.name}
-                      className="w-full h-80 object-cover hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                </div>
-
-                <div className={`space-y-6 ${index % 2 === 1 ? 'lg:order-1' : ''} fade-in-up ${
-                  visibleSections.includes('products-grid') ? 'visible' : ''
-                }`}>
-                  <h3 className="text-3xl font-bold text-foreground">{product.name}</h3>
-                  <p className="text-muted-foreground text-lg leading-relaxed">
-                    {product.description}
-                  </p>
-
-                  {/* Features */}
-                  <div>
-                    <h4 className="text-xl font-semibold text-foreground mb-4">Key Features</h4>
-                    <ul className="space-y-2">
-                      {product.features.map((feature, featureIndex) => (
-                        <li key={featureIndex} className="flex items-center space-x-3">
-                          <CheckCircle className="text-success-green flex-shrink-0" size={20} />
-                          <span className="text-muted-foreground">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Applications */}
-                  <div>
-                    <h4 className="text-xl font-semibold text-foreground mb-4">Applications</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {product.applications.map((app, appIndex) => (
-                        <span 
-                          key={appIndex}
-                          className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium"
-                        >
-                          {app}
-                        </span>
-                      ))}
+                  {/* Product Image */}
+                  <div className={`${index % 2 === 1 ? 'lg:order-2' : ''} relative group`}>
+                    <div className="overflow-hidden rounded-lg shadow-lg">
+                      <img 
+                        src={product.image} 
+                        alt={product.name}
+                        className="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                    <Link to="/contact" className="btn-primary">
-                      Get Quote <ArrowRight className="ml-2" size={18} />
-                    </Link>
-                    <a href="tel:+917984758151" className="btn-secondary">
-                      <Phone className="mr-2" size={18} />
-                      Call Now
-                    </a>
+                  {/* Product Content */}
+                  <div className={`space-y-6 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
+                    <div className="space-y-4">
+                      <h3 className="text-3xl font-bold text-foreground leading-tight">{product.name}</h3>
+                      <p className="text-muted-foreground text-lg leading-relaxed">
+                        {product.description}
+                      </p>
+                    </div>
+
+                    {/* Features */}
+                    <div className="bg-muted/50 rounded-lg p-6">
+                      <h4 className="text-xl font-semibold text-foreground mb-4 flex items-center">
+                        <CheckCircle className="mr-2 text-success-green" size={22} />
+                        Key Features
+                      </h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {product.features.map((feature, featureIndex) => (
+                          <div key={featureIndex} className="flex items-start space-x-3">
+                            <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                            <span className="text-muted-foreground text-sm leading-relaxed">{feature}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Applications */}
+                    <div>
+                      <h4 className="text-lg font-semibold text-foreground mb-3">Perfect For</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {product.applications.map((app, appIndex) => (
+                          <span 
+                            key={appIndex}
+                            className="px-4 py-2 bg-gradient-to-r from-primary/10 to-primary/5 text-primary rounded-full text-sm font-medium border border-primary/20 hover:border-primary/40 transition-colors"
+                          >
+                            {app}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-border">
+                      <Link to="/contact" className="btn-primary flex-1 text-center">
+                        Get Quote <ArrowRight className="ml-2" size={18} />
+                      </Link>
+                      <a href="tel:+917984758151" className="btn-secondary flex-1 text-center">
+                        <Phone className="mr-2" size={18} />
+                        Call Now
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
