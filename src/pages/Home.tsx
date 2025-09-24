@@ -203,9 +203,10 @@ const Home = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {products.map((product, index) => (
-              <div 
+              <Link 
                 key={product.name}
-                className={`product-card fade-in-up ${
+                to="/products"
+                className={`product-card fade-in-up block group cursor-pointer ${
                   visibleSections.includes('products') ? 'visible' : ''
                 }`}
                 style={{ animationDelay: `${index * 100}ms` }}
@@ -214,18 +215,15 @@ const Home = () => {
                   <img 
                     src={product.image} 
                     alt={product.name}
-                    className="w-full h-48 object-cover"
+                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <h3 className="font-semibold text-lg mb-2">{product.name}</h3>
+                <h3 className="font-semibold text-lg mb-2 group-hover:text-primary transition-colors duration-300">{product.name}</h3>
                 <p className="text-muted-foreground text-sm mb-4">{product.description}</p>
-                <Link 
-                  to="/products" 
-                  className="text-primary hover:text-primary-hover font-medium inline-flex items-center transition-colors duration-300"
-                >
+                <div className="text-primary hover:text-primary-hover font-medium inline-flex items-center transition-colors duration-300">
                   Learn More <ArrowRight size={16} className="ml-1" />
-                </Link>
-              </div>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
