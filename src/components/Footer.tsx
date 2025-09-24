@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
-import logo from '@/assets/logo.png';
+import logo from '@/assets/new-logo.png';
 
 const Footer = () => {
   return (
@@ -10,7 +10,7 @@ const Footer = () => {
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <img src={logo} alt="Shree Ganesh Engineering" className="h-8 w-8" />
+              <img src={logo} alt="Shree Ganesh Engineering" className="h-10 w-auto" />
               <h3 className="text-xl font-bold">Shree Ganesh Engineering</h3>
             </div>
             <p className="text-gray-300 leading-relaxed">
