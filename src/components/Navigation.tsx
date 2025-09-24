@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import logo from '@/assets/logo.png';
+import logo from '@/assets/new-logo.png';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -30,11 +30,8 @@ const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3 hover:scale-105 transition-transform duration-300">
-            <img src={logo} alt="Shree Ganesh Engineering" className="h-10 w-10" />
-            <div className="font-bold text-xl text-primary">
-              Shree Ganesh Engineering
-            </div>
+          <Link to="/" className="flex items-center hover:scale-105 transition-transform duration-300">
+            <img src={logo} alt="Shree Ganesh Engineering" className="h-12 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
