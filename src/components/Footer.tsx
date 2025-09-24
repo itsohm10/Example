@@ -9,9 +9,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <img src={logo} alt="Shree Ganesh Engineering" className="h-10 w-auto" />
-              <h3 className="text-xl font-bold">Shree Ganesh Engineering</h3>
+            <div className="flex items-center">
+              <img src={logo} alt="Shree Ganesh Engineering" className="h-12 w-auto" />
             </div>
             <p className="text-gray-300 leading-relaxed">
               Leading provider of high-quality scaffolding systems and engineering solutions. 
