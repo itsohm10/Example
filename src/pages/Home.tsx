@@ -291,13 +291,24 @@ const Home = () => {
               Get in touch with our experts for a free consultation and quote
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <div className="flex items-center space-x-3">
-                <Phone className="text-brand-accent" size={24} />
-                <div>
-                  <div className="font-semibold">+91 7984758151</div>
-                  <div className="text-gray-300">+91 6352168595</div>
-                </div>
-              </div>
+            <div className="flex items-center space-x-3">
+  <Phone className="text-brand-accent" size={24} />
+  <div>
+    <a 
+      href="tel:+917984758151" 
+      className="font-semibold hover:text-brand-accent transition-colors"
+    >
+      +91 7984758151
+    </a>
+    <br />
+    <a 
+      href="tel:+916352168595" 
+      className="text-gray-300 hover:text-brand-accent transition-colors"
+    >
+      +91 6352168595
+    </a>
+  </div>
+</div>
               <Link to="/contact" className="btn-accent">
                 Get Free Quote
               </Link>

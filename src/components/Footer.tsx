@@ -61,13 +61,26 @@ const Footer = () => {
                   Vadodara, Gujarat 390010
                 </p>
               </div>
-              <div className="flex items-center space-x-3">
-                <Phone size={18} className="text-brand-accent" />
-                <div className="text-gray-300 text-sm">
-                  <div>+91 7984758151</div>
-                  <div>+91 6352168595</div>
-                </div>
-              </div>
+              <div>
+      <h3 className="text-lg font-semibold text-brand-accent">Contact Us</h3>
+      <p className="mt-2">
+        <a 
+          href="tel:+917984758151" 
+          className="text-gray-300 hover:text-brand-accent transition-colors duration-300"
+        >
+          +91 7984758151
+        </a>
+      </p>
+      <p>
+        <a 
+          href="tel:+916352168595" 
+          className="text-gray-300 hover:text-brand-accent transition-colors duration-300"
+        >
+          +91 6352168595
+        </a>
+      </p>
+    </div>
+
               <div className="flex items-center space-x-3">
                 <Mail size={18} className="text-brand-accent" />
                 <a 
