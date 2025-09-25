@@ -313,9 +313,11 @@ const Contact = () => {
                               {info.icon === Phone && itemIndex < 2 ? (
                                 <a 
                                   href={`tel:${item}`}
-                                  className="hover:text-primary transition-colors duration-300"
+                                  className="text-primary font-medium hover:text-primary/80 transition-colors duration-300 underline decoration-primary/30 hover:decoration-primary/60"
+                                  role="button"
+                                  aria-label={`Call ${item}`}
                                 >
-                                  {item}
+                                  📞 {item}
                                 </a>
                               ) : info.icon === Mail ? (
                                 <a 
@@ -385,6 +387,8 @@ const Contact = () => {
               <a 
                 href="tel:+917984758151"
                 className="flex items-center space-x-3 bg-brand-accent hover:bg-brand-accent-dark text-industrial-blue font-semibold px-8 py-4 rounded-lg transition-all duration-300 hover:scale-105"
+                role="button"
+                aria-label="Call +91 7984758151"
               >
                 <Phone size={24} />
                 <div>
