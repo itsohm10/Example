@@ -144,14 +144,17 @@ const Products = () => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {products.map((product, index) => (
-              <Card 
-                key={product.name}
-                className={`group overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-500 bg-card fade-in-up ${
-                  visibleSections.includes('products-grid') ? 'visible' : ''
-                }`}
-                style={{ animationDelay: `${index * 150}ms` }}
-              >
+            {products.map((product, index) => {
+              const productId = product.name.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/--+/g, '-').replace(/^-|-$/g, '');
+              return (
+                <Card 
+                  key={product.name}
+                  id={productId}
+                  className={`group overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-500 bg-card fade-in-up ${
+                    visibleSections.includes('products-grid') ? 'visible' : ''
+                  }`}
+                  style={{ animationDelay: `${index * 150}ms` }}
+                >
                 {/* Product Image */}
                 <div className="relative overflow-hidden">
                   <img 
@@ -224,7 +227,8 @@ const Products = () => {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

@@ -202,15 +202,17 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {products.map((product, index) => (
-              <Link 
-                key={product.name}
-                to="/products"
-                className={`product-card fade-in-up block group cursor-pointer ${
-                  visibleSections.includes('products') ? 'visible' : ''
-                }`}
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
+            {products.map((product, index) => {
+              const productId = product.name.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/--+/g, '-').replace(/^-|-$/g, '');
+              return (
+                <Link 
+                  key={product.name}
+                  to={`/products#${productId}`}
+                  className={`product-card fade-in-up block group cursor-pointer ${
+                    visibleSections.includes('products') ? 'visible' : ''
+                  }`}
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
                 <div className="overflow-hidden rounded-lg mb-4">
                   <img 
                     src={product.image} 
@@ -224,7 +226,8 @@ const Home = () => {
                   Learn More <ArrowRight size={16} className="ml-1" />
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
