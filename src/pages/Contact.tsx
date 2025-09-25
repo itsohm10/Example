@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import heroImage from '@/assets/hero-contact.jpg';
+import PhoneCallModal from '@/components/PhoneCallModal';
+import { useMobile } from '@/hooks/use-mobile';
 
 const Contact = () => {
   const [visibleSections, setVisibleSections] = useState<string[]>([]);
@@ -21,6 +23,7 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const isMobile = useMobile();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -311,14 +314,25 @@ const Contact = () => {
                           {info.content.map((item, itemIndex) => (
                             <p key={itemIndex} className="text-muted-foreground">
                               {info.icon === Phone && itemIndex < 2 ? (
-                                <a 
-                                  href={`tel:${item}`}
-                                  className="text-primary font-medium hover:text-primary/80 transition-colors duration-300 underline decoration-primary/30 hover:decoration-primary/60"
-                                  role="button"
-                                  aria-label={`Call ${item}`}
-                                >
-                                  📞 {item}
-                                </a>
+                                isMobile ? (
+                                  <PhoneCallModal phoneNumber={item} displayNumber={item}>
+                                    <button 
+                                      className="text-primary font-medium hover:text-primary/80 transition-colors duration-300 underline decoration-primary/30 hover:decoration-primary/60"
+                                      aria-label={`Call ${item}`}
+                                    >
+                                      📞 {item}
+                                    </button>
+                                  </PhoneCallModal>
+                                ) : (
+                                  <a 
+                                    href={`tel:${item}`}
+                                    className="text-primary font-medium hover:text-primary/80 transition-colors duration-300 underline decoration-primary/30 hover:decoration-primary/60"
+                                    role="button"
+                                    aria-label={`Call ${item}`}
+                                  >
+                                    📞 {item}
+                                  </a>
+                                )
                               ) : info.icon === Mail ? (
                                 <a 
                                   href={`mailto:${item}`}
@@ -384,18 +398,33 @@ const Contact = () => {
               Our experts are ready to help you with urgent requirements and emergency support
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <a 
-                href="tel:+917984758151"
-                className="flex items-center space-x-3 bg-brand-accent hover:bg-brand-accent-dark text-industrial-blue font-semibold px-8 py-4 rounded-lg transition-all duration-300 hover:scale-105"
-                role="button"
-                aria-label="Call +91 7984758151"
-              >
-                <Phone size={24} />
-                <div>
-                  <div>Call Now</div>
-                  <div className="text-sm">+91 7984758151</div>
-                </div>
-              </a>
+              {isMobile ? (
+                <PhoneCallModal phoneNumber="+917984758151" displayNumber="+91 7984758151">
+                  <button 
+                    className="flex items-center space-x-3 bg-brand-accent hover:bg-brand-accent-dark text-industrial-blue font-semibold px-8 py-4 rounded-lg transition-all duration-300 hover:scale-105"
+                    aria-label="Call +91 7984758151"
+                  >
+                    <Phone size={24} />
+                    <div>
+                      <div>Call Now</div>
+                      <div className="text-sm">+91 7984758151</div>
+                    </div>
+                  </button>
+                </PhoneCallModal>
+              ) : (
+                <a 
+                  href="tel:+917984758151"
+                  className="flex items-center space-x-3 bg-brand-accent hover:bg-brand-accent-dark text-industrial-blue font-semibold px-8 py-4 rounded-lg transition-all duration-300 hover:scale-105"
+                  role="button"
+                  aria-label="Call +91 7984758151"
+                >
+                  <Phone size={24} />
+                  <div>
+                    <div>Call Now</div>
+                    <div className="text-sm">+91 7984758151</div>
+                  </div>
+                </a>
+              )}
               <a 
                 href="mailto:info@shreeganeshengineering.com"
                 className="flex items-center space-x-3 bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-lg transition-all duration-300 hover:scale-105"

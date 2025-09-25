@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import logo from '@/assets/new-logo.png';
+import PhoneCallModal from './PhoneCallModal';
+import { useMobile } from '@/hooks/use-mobile';
 
 const Footer = () => {
+  const isMobile = useMobile();
   return (
     <footer className="bg-industrial-blue text-white">
       <div className="container mx-auto px-4 py-16">
@@ -64,24 +67,46 @@ const Footer = () => {
               <div>
       <h3 className="text-lg font-semibold text-brand-accent">Contact Us</h3>
       <p className="mt-2">
-        <a 
-          href="tel:+917984758151" 
-          className="text-brand-accent font-medium hover:text-brand-accent/80 transition-colors duration-300 underline decoration-brand-accent/30"
-          role="button"
-          aria-label="Call +91 7984758151"
-        >
-          📞 +91 7984758151
-        </a>
+        {isMobile ? (
+          <PhoneCallModal phoneNumber="+917984758151" displayNumber="+91 7984758151">
+            <button 
+              className="text-brand-accent font-medium hover:text-brand-accent/80 transition-colors duration-300 underline decoration-brand-accent/30"
+              aria-label="Call +91 7984758151"
+            >
+              📞 +91 7984758151
+            </button>
+          </PhoneCallModal>
+        ) : (
+          <a 
+            href="tel:+917984758151" 
+            className="text-brand-accent font-medium hover:text-brand-accent/80 transition-colors duration-300 underline decoration-brand-accent/30"
+            role="button"
+            aria-label="Call +91 7984758151"
+          >
+            📞 +91 7984758151
+          </a>
+        )}
       </p>
       <p>
-        <a 
-          href="tel:+916352168595" 
-          className="text-brand-accent font-medium hover:text-brand-accent/80 transition-colors duration-300 underline decoration-brand-accent/30"
-          role="button"
-          aria-label="Call +91 6352168595"
-        >
-          📞 +91 6352168595
-        </a>
+        {isMobile ? (
+          <PhoneCallModal phoneNumber="+916352168595" displayNumber="+91 6352168595">
+            <button 
+              className="text-brand-accent font-medium hover:text-brand-accent/80 transition-colors duration-300 underline decoration-brand-accent/30"
+              aria-label="Call +91 6352168595"
+            >
+              📞 +91 6352168595
+            </button>
+          </PhoneCallModal>
+        ) : (
+          <a 
+            href="tel:+916352168595" 
+            className="text-brand-accent font-medium hover:text-brand-accent/80 transition-colors duration-300 underline decoration-brand-accent/30"
+            role="button"
+            aria-label="Call +91 6352168595"
+          >
+            📞 +91 6352168595
+          </a>
+        )}
       </p>
     </div>
 
