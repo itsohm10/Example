@@ -143,9 +143,9 @@
   }
   
   .btn-secondary {
-    @apply border-2 border-white text-white bg-transparent
+    @apply border-2 border-primary-foreground text-primary-foreground bg-transparent
            px-6 py-3 rounded-lg font-medium transition-all duration-300
-           hover:bg-gray-100 hover:text-black hover:scale-105
+           hover:bg-primary-foreground hover:text-primary hover:scale-105
            active:scale-95;
   }
   
