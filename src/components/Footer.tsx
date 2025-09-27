@@ -65,21 +65,20 @@ const Footer = () => {
                 <p className="mt-2">
                   <a 
                     href="tel:+917984758151" 
-                    className="text-brand-accent font-medium hover:text-brand-accent/80 transition-colors duration-300 underline decoration-brand-accent/30"
+                    className="text-gray-300 hover:text-brand-accent transition-colors duration-300 "
                     role="button"
                     aria-label="Call +91 7984758151"
                   >
-                    📞 +91 7984758151
+                    +91 7984758151
                   </a>
                 </p>
                 <p>
                   <a 
                     href="tel:+916352168595" 
-                    className="text-brand-accent font-medium hover:text-brand-accent/80 transition-colors duration-300 underline decoration-brand-accent/30"
-                    role="button"
+                    className="text-gray-300 hover:text-brand-accent transition-colors duration-300 "
                     aria-label="Call +91 6352168595"
                   >
-                    📞 +91 6352168595
+                    +91 6352168595
                   </a>
                 </p>
               </div>
