@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import heroImage from '@/assets/hero-contact.jpg';
+import locationMap from '@/assets/location-map.jpg';
 
 const Contact = () => {
   const [visibleSections, setVisibleSections] = useState<string[]>([]);
@@ -355,17 +356,37 @@ const Contact = () => {
           <div className={`engineering-card overflow-hidden fade-in-up ${
             visibleSections.includes('map') ? 'visible' : ''
           }`}>
-            <div className="aspect-video bg-muted flex items-center justify-center">
-              <div className="text-center space-y-4">
-                <MapPin className="w-16 h-16 text-primary mx-auto" />
-                <div>
-                  <h3 className="text-xl font-semibold text-foreground">Interactive Map</h3>
-                  <p className="text-muted-foreground">
-                    Google Maps integration would be embedded here
-                  </p>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    Nandanvan Complex, Vadodara, Gujarat 390010
-                  </p>
+            <div 
+              className="relative aspect-video bg-muted cursor-pointer group transition-all duration-300 hover:scale-105"
+              onClick={() => window.open('https://maps.app.goo.gl/4cLxXTMyygcRM9q27?g_st=ipc', '_blank')}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  window.open('https://maps.app.goo.gl/4cLxXTMyygcRM9q27?g_st=ipc', '_blank');
+                }
+              }}
+              aria-label="Open location in Google Maps"
+            >
+              <img 
+                src={locationMap} 
+                alt="Shree Ganesh Engineering Location Map - Nandanvan Complex, Vadodara, Gujarat"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                <div className="bg-white/90 text-primary px-6 py-3 rounded-lg shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                  <div className="flex items-center space-x-2">
+                    <MapPin size={20} />
+                    <span className="font-semibold">Open in Google Maps</span>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="bg-black/50 backdrop-blur-sm p-3 rounded-lg">
+                  <p className="text-sm font-medium">📍 Nandanvan Complex, Vadodara, Gujarat 390010</p>
+                  <p className="text-xs text-gray-200 mt-1">Click to navigate</p>
                 </div>
               </div>
             </div>
