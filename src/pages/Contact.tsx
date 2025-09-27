@@ -314,11 +314,11 @@ const Contact = () => {
                               {info.icon === Phone && itemIndex < 2 ? (
                                 <a 
                                   href={`tel:${item}`}
-                                  className="text-primary font-medium hover:text-primary/80 transition-colors duration-300 underline decoration-primary/30 hover:decoration-primary/60"
+                                  className="text-primary font-medium hover:text-primary/80 transition-colors duration-300"
                                   role="button"
                                   aria-label={`Call ${item}`}
                                 >
-                                  📞 {item}
+                                  {item}
                                 </a>
                               ) : info.icon === Mail ? (
                                 <a 
